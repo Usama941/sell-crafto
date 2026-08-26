@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20122e"/>
+      <stop offset="60%" stop-color="#0B0B14"/>
+      <stop offset="100%" stop-color="#2c1a20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <circle cx="1240" cy="340" r="290" fill="#F97316" fill-opacity="0.14"/>
+  <!-- gear -->
+  <g transform="translate(1200 380)" stroke="#F6F4FF" stroke-opacity="0.4" stroke-width="6" fill="none">
+    <circle r="110"/>
+    <circle r="45"/>
+    <g stroke-width="26" stroke="#F97316" stroke-opacity="0.5">
+      <line x1="0" y1="-150" x2="0" y2="-118"/>
+      <line x1="0" y1="150" x2="0" y2="118"/>
+      <line x1="-150" y1="0" x2="-118" y2="0"/>
+      <line x1="150" y1="0" x2="118" y2="0"/>
+      <line x1="-106" y1="-106" x2="-84" y2="-84"/>
+      <line x1="106" y1="106" x2="84" y2="84"/>
+      <line x1="-106" y1="106" x2="-84" y2="84"/>
+      <line x1="106" y1="-106" x2="84" y2="-84"/>
+    </g>
+  </g>
+  <!-- conversion funnel -->
+  <path d="M220 520 L760 520 L640 660 L640 860 L340 940 L340 660 Z" fill="#F97316" fill-opacity="0.20" stroke="#F97316" stroke-opacity="0.5" stroke-width="6" stroke-linejoin="round"/>
+  <text x="200" y="1080" font-family="Manrope, system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="-2" fill="#F6F4FF">Forge Tools</text>
+  <text x="204" y="1140" font-family="Manrope, system-ui, sans-serif" font-size="40" font-weight="500" fill="#F6F4FF" fill-opacity="0.6">Tools · Listing CVR +86%</text>
+</svg>
