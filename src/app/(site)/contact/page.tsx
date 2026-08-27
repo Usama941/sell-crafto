@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import Contact from "@/components/Contact";
-import { getSiteSettings } from "@/lib/content";
+import { getSection, getSiteSettings } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -12,20 +12,25 @@ export const metadata: Metadata = {
 };
 
 export default async function ContactPage() {
-  const settings = await getSiteSettings();
+  const [settings, section] = await Promise.all([
+    getSiteSettings(),
+    getSection("contact"),
+  ]);
 
   return (
     <div className="w-full">
       <PageHeader
-        eyebrow="Contact"
-        title="Let's grow your store"
-        subtitle="Tell us about your store and we'll reply within one business day."
+        eyebrow={section.eyebrow}
+        title={section.heading}
+        subtitle={section.subheading}
       />
       <Contact
         email={settings.email}
         linkedin_url={settings.linkedin_url}
         instagram_url={settings.instagram_url}
         x_url={settings.x_url}
+        eyebrow={section.eyebrow}
+        heading={section.heading}
       />
     </div>
   );

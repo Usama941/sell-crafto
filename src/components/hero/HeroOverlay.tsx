@@ -6,9 +6,17 @@ import MagneticButton from "@/components/interactions/MagneticButton";
 
 type HeroOverlayProps = {
   forceVisible?: boolean;
+  eyebrow: string;
+  heading: string;
+  subheading: string;
 };
 
-export default function HeroOverlay({ forceVisible = false }: HeroOverlayProps) {
+export default function HeroOverlay({
+  forceVisible = false,
+  eyebrow,
+  heading,
+  subheading,
+}: HeroOverlayProps) {
   const { progress } = useHeroScroll();
 
   // Only supporting copy + CTA animate in as the box opens
@@ -20,11 +28,13 @@ export default function HeroOverlay({ forceVisible = false }: HeroOverlayProps) 
     <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--header-h)] z-10 flex items-center">
       <div className="content-width w-full px-6 md:px-10">
         <div className="max-w-md md:max-w-lg">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-violet">
-            Sell Crafto grows your brand
-          </p>
+          {eyebrow ? (
+            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-violet">
+              {eyebrow}
+            </p>
+          ) : null}
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-display text-foreground sm:text-5xl md:text-6xl">
-            We grow Amazon brands.
+            {heading}
           </h1>
           <div
             style={{
@@ -32,10 +42,11 @@ export default function HeroOverlay({ forceVisible = false }: HeroOverlayProps) 
               transform: `translate3d(0, ${detailY}px, 0)`,
             }}
           >
-            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted md:text-lg">
-              Listings that convert. Ads that scale. Creative that compounds —
-              all rising out of one growth engine.
-            </p>
+            {subheading ? (
+              <p className="mt-5 max-w-sm text-base leading-relaxed text-muted md:text-lg">
+                {subheading}
+              </p>
+            ) : null}
             <MagneticButton
               href="#contact"
               className="pointer-events-auto mt-8 inline-flex rounded-full bg-orange px-7 py-3.5 font-display text-sm font-bold tracking-display text-ink orange-glow md:text-base"

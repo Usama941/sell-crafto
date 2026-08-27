@@ -9,6 +9,9 @@ type ContactProps = {
   linkedin_url: string;
   instagram_url: string;
   x_url: string;
+  eyebrow: string;
+  heading: string;
+  subheading?: string;
 };
 
 export default function Contact({
@@ -16,6 +19,9 @@ export default function Contact({
   linkedin_url,
   instagram_url,
   x_url,
+  eyebrow,
+  heading,
+  subheading,
 }: ContactProps) {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,12 +41,19 @@ export default function Contact({
       <div className="content-width">
         <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-20">
           <div>
-            <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-violet">
-              Contact
-            </p>
+            {eyebrow ? (
+              <p className="mb-6 text-sm font-medium uppercase tracking-[0.2em] text-violet">
+                {eyebrow}
+              </p>
+            ) : null}
             <RevealHeading className="font-display max-w-3xl text-4xl leading-[1.02] tracking-display text-foreground sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
-              Let&apos;s grow your store
+              {heading}
             </RevealHeading>
+            {subheading ? (
+              <p className="mt-6 max-w-xl text-base text-muted md:text-lg">
+                {subheading}
+              </p>
+            ) : null}
 
             <MagneticButton
               href={`mailto:${email}`}

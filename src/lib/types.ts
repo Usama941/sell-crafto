@@ -65,3 +65,37 @@ export type PageContent = {
   body: string[] | string;
   updated_at?: string | null;
 };
+
+export type Service = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  highlight: string | null;
+  body: string[];
+  cover_url: string | null;
+  sort_order: number;
+  is_published: boolean;
+  created_at?: string;
+  updated_at?: string | null;
+};
+
+export type Stat = {
+  id: string;
+  label: string;
+  value: number;
+  decimals: number;
+  prefix: string;
+  magnitude: string;
+  unit: string;
+  sort_order: number;
+  updated_at?: string | null;
+};
+
+export type Section = {
+  slug: string;
+  eyebrow: string | null;
+  heading: string | null;
+  subheading: string | null;
+  updated_at?: string | null;
+};

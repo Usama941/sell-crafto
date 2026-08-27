@@ -1,4 +1,6 @@
 import RevealHeading from "@/components/interactions/RevealHeading";
+import { getResultsContent } from "@/lib/content";
+import type { Stat } from "@/lib/types";
 
 const STEPS = [
   {
@@ -19,13 +21,13 @@ const STEPS = [
   },
 ] as const;
 
-const STATS = [
-  { value: "3.4", unit: "x", label: "avg sales lift" },
-  { value: "10k", unit: "+", label: "reviews driven" },
-  { value: "$2M", unit: "+", label: "ad spend managed" },
-] as const;
+function formatStatCore(stat: Stat) {
+  const decimals = stat.decimals ?? 0;
+  return `${stat.prefix ?? ""}${stat.value.toFixed(decimals)}${stat.magnitude ?? ""}`;
+}
 
-export default function About() {
+export default async function About() {
+  const { stats } = await getResultsContent();
   return (
     <section
       id="about"
@@ -81,10 +83,10 @@ export default function About() {
           </RevealHeading>
 
           <div className="grid gap-14 sm:grid-cols-3 sm:gap-10 lg:gap-16">
-            {STATS.map((stat) => (
-              <div key={stat.label} className="text-center sm:text-left">
+            {stats.map((stat) => (
+              <div key={stat.id || stat.label} className="text-center sm:text-left">
                 <p className="font-display text-5xl tracking-display md:text-6xl lg:text-7xl">
-                  <span className="text-signature-gradient">{stat.value}</span>
+                  <span className="text-signature-gradient">{formatStatCore(stat)}</span>
                   <span className="text-orange">{stat.unit}</span>
                 </p>
                 <p className="mt-4 text-sm uppercase tracking-[0.14em] text-muted md:text-base md:normal-case md:tracking-normal">

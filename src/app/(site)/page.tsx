@@ -7,7 +7,7 @@ import Work from "@/components/Work";
 import Clients from "@/components/Clients";
 import Partners from "@/components/Partners";
 import CTASection from "@/components/CTASection";
-import { getClients, getProjects } from "@/lib/content";
+import { getClients } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [studies, logos] = await Promise.all([getProjects(), getClients()]);
+  const logos = await getClients();
 
   return (
     <div className="w-full">
@@ -26,7 +26,7 @@ export default async function Home() {
       <Intro />
       <Services />
       <Results />
-      <Work studies={studies} />
+      <Work />
       <Clients logos={logos} />
       <Partners logos={logos} />
       <CTASection />

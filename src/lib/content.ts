@@ -5,7 +5,23 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { CASE_STUDIES, type CaseStudy } from "@/data/caseStudies";
 import { CLIENT_LOGOS } from "@/data/clients";
 import { POSTS, type Post as SeedPost } from "@/data/posts";
-import type { Client, PageContent, Post as DbPost, Project } from "@/lib/types";
+import { FALLBACK_SERVICES } from "@/data/services";
+import { FALLBACK_STATS } from "@/data/stats";
+import {
+  FALLBACK_SECTIONS,
+  SECTION_SLUGS,
+  isSectionSlug,
+  type SectionCopy,
+} from "@/data/sections";
+import type {
+  Client,
+  PageContent,
+  Post as DbPost,
+  Project,
+  Section,
+  Service,
+  Stat,
+} from "@/lib/types";
 import {
   FALLBACK_SITE_SETTINGS,
   type LogoItem,
@@ -14,6 +30,8 @@ import {
 
 export type { LogoItem, PublicSiteSettings } from "@/lib/site";
 export { FALLBACK_SITE_SETTINGS, phoneHref } from "@/lib/site";
+export type { SectionCopy, SectionSlug } from "@/data/sections";
+export { FALLBACK_SECTIONS, SECTION_LABELS, SECTION_SLUGS } from "@/data/sections";
 
 export const FALLBACK_CLIENT_LOGOS: LogoItem[] = CLIENT_LOGOS.map((logo) => ({
   name: logo.name,
@@ -204,6 +222,116 @@ export const getPostBySlug = cache(
     return posts.find((post) => post.slug === slug);
   },
 );
+
+function toService(row: Service): Service {
+  return {
+    ...row,
+    title: row.title,
+    summary: row.summary ?? "",
+    highlight: row.highlight?.trim() || null,
+    cover_url: row.cover_url?.trim() || null,
+    body: asStringList(row.body),
+  };
+}
+
+export const getServices = cache(async (): Promise<Service[]> => {
+  const rows = await withSupabase(async (supabase) => {
+    const { data, error } = await supabase
+      .from("services")
+      .select(
+        "id, slug, title, summary, highlight, body, cover_url, sort_order, is_published, updated_at",
+      )
+      .eq("is_published", true)
+      .order("sort_order", { ascending: true });
+    if (error) return null;
+    return (data ?? []) as Service[];
+  });
+
+  if (!rows?.length) return FALLBACK_SERVICES;
+  return rows.map(toService);
+});
+
+export const getServiceBySlug = cache(
+  async (slug: string): Promise<Service | undefined> => {
+    const services = await getServices();
+    return services.find((service) => service.slug === slug);
+  },
+);
+
+export const getSection = cache(async (slug: string): Promise<SectionCopy> => {
+  const fallback = isSectionSlug(slug)
+    ? FALLBACK_SECTIONS[slug]
+    : { slug, eyebrow: "", heading: "", subheading: "" };
+
+  const row = await withSupabase(async (supabase) => {
+    const { data, error } = await supabase
+      .from("sections")
+      .select("slug, eyebrow, heading, subheading")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (error) return null;
+    return data as Pick<
+      Section,
+      "slug" | "eyebrow" | "heading" | "subheading"
+    > | null;
+  });
+
+  return {
+    slug,
+    eyebrow: nonempty(row?.eyebrow, fallback.eyebrow),
+    heading: nonempty(row?.heading, fallback.heading),
+    subheading: nonempty(row?.subheading, fallback.subheading),
+  };
+});
+
+export const getSections = cache(async (): Promise<SectionCopy[]> => {
+  return Promise.all(SECTION_SLUGS.map((slug) => getSection(slug)));
+});
+
+function toStat(row: Stat): Stat {
+  return {
+    ...row,
+    value: Number(row.value),
+    decimals: Number.isFinite(Number(row.decimals)) ? Number(row.decimals) : 0,
+    prefix: row.prefix ?? "",
+    magnitude: row.magnitude ?? "",
+    unit: row.unit ?? "",
+    label: row.label ?? "",
+    sort_order: Number(row.sort_order) || 0,
+  };
+}
+
+export type ResultsContent = {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  stats: Stat[];
+};
+
+export const getResultsContent = cache(async (): Promise<ResultsContent> => {
+  const [section, rows] = await Promise.all([
+    getSection("results"),
+    withSupabase(async (supabase) => {
+      const { data, error } = await supabase
+        .from("stats")
+        .select(
+          "id, label, value, decimals, prefix, magnitude, unit, sort_order, updated_at",
+        )
+        .order("sort_order", { ascending: true });
+      if (error) return null;
+      return (data ?? []) as Stat[];
+    }),
+  ]);
+
+  const stats = rows?.length ? rows.map(toStat) : FALLBACK_STATS;
+
+  return {
+    eyebrow: section.eyebrow,
+    heading: section.heading,
+    subheading: section.subheading,
+    stats,
+  };
+});
 
 export type PrivacyContent = {
   title: string;

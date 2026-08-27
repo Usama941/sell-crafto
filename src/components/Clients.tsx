@@ -1,11 +1,14 @@
 import RevealHeading from "@/components/interactions/RevealHeading";
+import { getSection } from "@/lib/content";
 import type { LogoItem } from "@/lib/site";
 
 type ClientsProps = {
   logos: LogoItem[];
 };
 
-export default function Clients({ logos }: ClientsProps) {
+export default async function Clients({ logos }: ClientsProps) {
+  const section = await getSection("clients");
+
   return (
     <section
       id="clients"
@@ -13,12 +16,19 @@ export default function Clients({ logos }: ClientsProps) {
     >
       <div className="content-width">
         <div className="mb-14 max-w-xl md:mb-20">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-violet">
-            Clients
-          </p>
+          {section.eyebrow ? (
+            <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-violet">
+              {section.eyebrow}
+            </p>
+          ) : null}
           <RevealHeading className="font-display text-3xl tracking-display text-foreground sm:text-4xl md:text-5xl">
-            Brands we grow with
+            {section.heading}
           </RevealHeading>
+          {section.subheading ? (
+            <p className="mt-4 text-base text-muted md:text-lg">
+              {section.subheading}
+            </p>
+          ) : null}
         </div>
 
         <ul className="grid grid-cols-2 gap-px bg-foreground/10 sm:grid-cols-3">

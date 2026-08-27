@@ -3,7 +3,7 @@ import PageHeader from "@/components/PageHeader";
 import Work from "@/components/Work";
 import Results from "@/components/Results";
 import CTASection from "@/components/CTASection";
-import { getProjects } from "@/lib/content";
+import { getSection } from "@/lib/content";
 
 export const revalidate = 60;
 
@@ -13,16 +13,19 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkPage() {
-  const studies = await getProjects();
+  const section = await getSection("work");
 
   return (
     <div className="w-full">
       <PageHeader
-        eyebrow="Work"
-        title="Selected results"
-        subtitle="A sample of the brands we've grown across categories."
+        eyebrow={section.eyebrow}
+        title={section.heading}
+        subtitle={
+          section.subheading ||
+          "A sample of the brands we've grown across categories."
+        }
       />
-      <Work studies={studies} />
+      <Work />
       <Results />
       <CTASection />
     </div>

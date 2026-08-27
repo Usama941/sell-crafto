@@ -39,6 +39,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         subtitle={study.summary}
       />
 
+      {study.cover ? (
+        <section className="content-width pb-4 md:pb-6">
+          <div className="overflow-hidden rounded-xl border border-edge bg-background">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={study.cover}
+              alt=""
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+        </section>
+      ) : null}
+
       <section className="section-padding border-t border-edge">
         <div className="content-width">
           <p className="mb-4 text-sm font-medium uppercase tracking-[0.2em] text-violet">

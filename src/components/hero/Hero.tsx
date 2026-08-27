@@ -31,7 +31,13 @@ const HeroCanvas = dynamic(() => import("@/components/hero/HeroCanvas"), {
   ),
 });
 
-function HeroPinned() {
+type HeroCopy = {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+};
+
+function HeroPinned({ eyebrow, heading, subheading }: HeroCopy) {
   const sectionRef = useRef<HTMLElement>(null);
   const { setProgress } = useHeroScroll();
   const { mode, ready } = useHeroCapability();
@@ -134,17 +140,26 @@ function HeroPinned() {
       {introDone && (
         <>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[var(--header-h)] hero-signature-glow" />
-          <HeroOverlay forceVisible={useStatic} />
+          <HeroOverlay
+            forceVisible={useStatic}
+            eyebrow={eyebrow}
+            heading={heading}
+            subheading={subheading}
+          />
         </>
       )}
     </section>
   );
 }
 
-export default function Hero() {
+export default function Hero({ eyebrow, heading, subheading }: HeroCopy) {
   return (
     <HeroScrollProvider>
-      <HeroPinned />
+      <HeroPinned
+        eyebrow={eyebrow}
+        heading={heading}
+        subheading={subheading}
+      />
     </HeroScrollProvider>
   );
 }
